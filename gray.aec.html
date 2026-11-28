@@ -1,0 +1,139 @@
+
+<!doctype html>
+<html>
+<head>
+    <title>gray.aec - Syntax Highlighted in NodeJS</title>
+    <style type="text/css">
+    pre {
+       font-size: 13px;
+    }
+    .LineNumber {
+       color: #772200;
+       font-weight: normal;
+    }
+    .Type {
+       color: #775500;
+       font-weight: bold;
+    }
+    .Keyword {
+        color: #770000;
+        font-weight: bold;
+    }
+    .Comment {
+        color: #004444;
+        font-weight: bold;
+    }
+    .Parenthesis {
+        color: #333322;
+        font-weight: bold;
+    }
+    .Operator {
+        color: #770077;
+        font-weight: bold;
+    }
+    .Constant {
+        color: #006600;
+        font-weight: bold;
+    }
+    .String {
+        color: #003377;
+    }
+    </style>
+</head>
+<body>
+<pre>   <span class="LineNumber">1</span> #target WASI
+   <span class="LineNumber">2</span> 
+   <span class="LineNumber">3</span> <span class="Keyword">Function</span> reverseString<span class="Parenthesis">(</span><span class="Type">PointerToCharacter</span> string<span class="Parenthesis">)</span> <span class="Keyword">Which</span> <span class="Keyword">Returns</span> <span class="Type">Nothing</span> <span class="Keyword">Is</span>
+   <span class="LineNumber">4</span>                                                   <span class="Keyword">Declared</span><span class="Keyword">;</span>
+   <span class="LineNumber">5</span> 
+   <span class="LineNumber">6</span> <span class="Keyword">Function</span> convertIntegerToString<span class="Parenthesis">(</span><span class="Type">PointerToCharacter</span> string<span class="Operator">,</span>
+   <span class="LineNumber">7</span>                                 <span class="Type">Integer32</span> number<span class="Operator">,</span> <span class="Type">Integer32</span> base <span class="Operator">:</span><span class="Operator">=</span> <span class="Constant">10</span><span class="Parenthesis">)</span>
+   <span class="LineNumber">8</span>                                 <span class="Keyword">Which</span> <span class="Keyword">Returns</span> <span class="Type">Nothing</span> <span class="Keyword">Does</span>
+   <span class="LineNumber">9</span>   <span class="Type">Integer32</span> isNumberNegative <span class="Operator">:</span><span class="Operator">=</span> <span class="Constant">0</span><span class="Keyword">;</span>
+  <span class="LineNumber">10</span>   <span class="Keyword">If</span> number <span class="Operator">&lt;</span> <span class="Constant">0</span> <span class="Keyword">Then</span>
+  <span class="LineNumber">11</span>     number <span class="Operator">*</span><span class="Operator">=</span> <span class="Operator">-</span><span class="Constant">1</span><span class="Keyword">;</span>
+  <span class="LineNumber">12</span>     isNumberNegative <span class="Operator">:</span><span class="Operator">=</span> <span class="Constant">1</span><span class="Keyword">;</span>
+  <span class="LineNumber">13</span>   <span class="Keyword">EndIf</span>
+  <span class="LineNumber">14</span>   <span class="Type">Integer32</span> i <span class="Operator">:</span><span class="Operator">=</span> <span class="Constant">0</span><span class="Keyword">;</span>
+  <span class="LineNumber">15</span>   <span class="Keyword">While</span> number <span class="Operator">&gt;</span><span class="Operator">=</span> base <span class="Keyword">Loop</span>
+  <span class="LineNumber">16</span>     <span class="Operator">ValueAt</span><span class="Parenthesis">(</span>string <span class="Operator">+</span> i<span class="Parenthesis">)</span> <span class="Operator">:</span><span class="Operator">=</span> <span class="String">'0'</span> <span class="Operator">+</span> <span class="Operator">mod</span><span class="Parenthesis">(</span>number<span class="Operator">,</span> base<span class="Parenthesis">)</span><span class="Keyword">;</span>
+  <span class="LineNumber">17</span>     number <span class="Operator">/</span><span class="Operator">=</span> base<span class="Keyword">;</span>
+  <span class="LineNumber">18</span>     i <span class="Operator">+</span><span class="Operator">=</span> <span class="Constant">1</span><span class="Keyword">;</span>
+  <span class="LineNumber">19</span>   <span class="Keyword">EndWhile</span>
+  <span class="LineNumber">20</span>   <span class="Operator">ValueAt</span><span class="Parenthesis">(</span>string <span class="Operator">+</span> i<span class="Parenthesis">)</span> <span class="Operator">:</span><span class="Operator">=</span> <span class="String">'0'</span> <span class="Operator">+</span> number<span class="Keyword">;</span>
+  <span class="LineNumber">21</span>   i <span class="Operator">+</span><span class="Operator">=</span> <span class="Constant">1</span><span class="Keyword">;</span>
+  <span class="LineNumber">22</span>   <span class="Keyword">If</span> isNumberNegative <span class="Keyword">Then</span>
+  <span class="LineNumber">23</span>     <span class="Operator">ValueAt</span><span class="Parenthesis">(</span>string <span class="Operator">+</span> i<span class="Parenthesis">)</span> <span class="Operator">:</span><span class="Operator">=</span> <span class="String">'-'</span><span class="Keyword">;</span>
+  <span class="LineNumber">24</span>     i <span class="Operator">+</span><span class="Operator">=</span> <span class="Constant">1</span><span class="Keyword">;</span>
+  <span class="LineNumber">25</span>   <span class="Keyword">EndIf</span>
+  <span class="LineNumber">26</span>   <span class="Operator">ValueAt</span><span class="Parenthesis">(</span>string <span class="Operator">+</span> i<span class="Parenthesis">)</span> <span class="Operator">:</span><span class="Operator">=</span> <span class="Constant">0</span><span class="Keyword">;</span>
+  <span class="LineNumber">27</span>   reverseString<span class="Parenthesis">(</span>string<span class="Parenthesis">)</span><span class="Keyword">;</span>
+  <span class="LineNumber">28</span> <span class="Keyword">EndFunction</span>
+  <span class="LineNumber">29</span> 
+  <span class="LineNumber">30</span> <span class="Keyword">Function</span> strlen<span class="Parenthesis">(</span><span class="Type">PointerToCharacter</span> str<span class="Parenthesis">)</span> <span class="Keyword">Which</span> <span class="Keyword">Returns</span> <span class="Type">Integer32</span> <span class="Keyword">Does</span>
+  <span class="LineNumber">31</span>   <span class="Keyword">If</span> str <span class="Operator">=</span> <span class="Constant">0</span> <span class="Keyword">Then</span>
+  <span class="LineNumber">32</span>     <span class="Keyword">Return</span> <span class="Constant">0</span><span class="Keyword">;</span>
+  <span class="LineNumber">33</span>   <span class="Keyword">EndIf</span>
+  <span class="LineNumber">34</span>   <span class="Type">Integer32</span> length <span class="Operator">:</span><span class="Operator">=</span> <span class="Constant">0</span><span class="Keyword">;</span>
+  <span class="LineNumber">35</span>   <span class="Keyword">While</span> <span class="Operator">ValueAt</span><span class="Parenthesis">(</span>str <span class="Operator">+</span> length<span class="Parenthesis">)</span> <span class="Keyword">Loop</span>
+  <span class="LineNumber">36</span>     length <span class="Operator">+</span><span class="Operator">=</span> <span class="Constant">1</span><span class="Keyword">;</span>
+  <span class="LineNumber">37</span>   <span class="Keyword">EndWhile</span>
+  <span class="LineNumber">38</span>   <span class="Keyword">Return</span> length<span class="Keyword">;</span>
+  <span class="LineNumber">39</span> <span class="Keyword">EndFunction</span>
+  <span class="LineNumber">40</span> 
+  <span class="LineNumber">41</span> <span class="Keyword">Function</span> appendIntegerToString<span class="Parenthesis">(</span><span class="Type">PointerToCharacter</span> string<span class="Operator">,</span>
+  <span class="LineNumber">42</span>                                <span class="Type">Integer32</span> number<span class="Operator">,</span> <span class="Type">Integer32</span> base <span class="Operator">:</span><span class="Operator">=</span> <span class="Constant">10</span><span class="Parenthesis">)</span>
+  <span class="LineNumber">43</span>                               <span class="Keyword">Which</span> <span class="Keyword">Returns</span> <span class="Type">Nothing</span> <span class="Keyword">Does</span>
+  <span class="LineNumber">44</span>   convertIntegerToString<span class="Parenthesis">(</span>string <span class="Operator">+</span> strlen<span class="Parenthesis">(</span>string<span class="Parenthesis">)</span><span class="Operator">,</span> number<span class="Operator">,</span> base<span class="Parenthesis">)</span><span class="Keyword">;</span>
+  <span class="LineNumber">45</span> <span class="Keyword">EndFunction</span>
+  <span class="LineNumber">46</span> 
+  <span class="LineNumber">47</span> 
+  <span class="LineNumber">48</span> <span class="Keyword">Function</span> reverseString<span class="Parenthesis">(</span><span class="Type">PointerToCharacter</span> string<span class="Parenthesis">)</span> <span class="Keyword">Which</span> <span class="Keyword">Returns</span> <span class="Type">Nothing</span> <span class="Keyword">Does</span>
+  <span class="LineNumber">49</span>   <span class="Type">PointerToCharacter</span> pointerToLastCharacter <span class="Operator">:</span><span class="Operator">=</span> string <span class="Operator">+</span> strlen<span class="Parenthesis">(</span>string<span class="Parenthesis">)</span> <span class="Operator">-</span> <span class="Constant">1</span><span class="Keyword">;</span>
+  <span class="LineNumber">50</span>   <span class="Keyword">While</span> pointerToLastCharacter <span class="Operator">-</span> string <span class="Operator">&gt;</span> <span class="Constant">0</span> <span class="Keyword">Loop</span>
+  <span class="LineNumber">51</span>     <span class="Type">Character</span> tmp <span class="Operator">:</span><span class="Operator">=</span> <span class="Operator">ValueAt</span><span class="Parenthesis">(</span>string<span class="Parenthesis">)</span><span class="Keyword">;</span>
+  <span class="LineNumber">52</span>     <span class="Operator">ValueAt</span><span class="Parenthesis">(</span>string<span class="Parenthesis">)</span> <span class="Operator">:</span><span class="Operator">=</span> <span class="Operator">ValueAt</span><span class="Parenthesis">(</span>pointerToLastCharacter<span class="Parenthesis">)</span><span class="Keyword">;</span>
+  <span class="LineNumber">53</span>     <span class="Operator">ValueAt</span><span class="Parenthesis">(</span>pointerToLastCharacter<span class="Parenthesis">)</span> <span class="Operator">:</span><span class="Operator">=</span> tmp<span class="Keyword">;</span>
+  <span class="LineNumber">54</span>     string <span class="Operator">+</span><span class="Operator">=</span> <span class="Constant">1</span><span class="Keyword">;</span>
+  <span class="LineNumber">55</span>     pointerToLastCharacter <span class="Operator">-</span><span class="Operator">=</span> <span class="Constant">1</span><span class="Keyword">;</span>
+  <span class="LineNumber">56</span>   <span class="Keyword">EndWhile</span>
+  <span class="LineNumber">57</span> <span class="Keyword">EndFunction</span>
+  <span class="LineNumber">58</span> 
+  <span class="LineNumber">59</span> <span class="Keyword">Function</span> strcpy<span class="Parenthesis">(</span><span class="Type">PointerToCharacter</span> dest<span class="Operator">,</span>
+  <span class="LineNumber">60</span>                 <span class="Type">PointerToCharacter</span> src<span class="Parenthesis">)</span> <span class="Keyword">Which</span> <span class="Keyword">Returns</span> <span class="Type">Nothing</span> <span class="Keyword">Does</span>
+  <span class="LineNumber">61</span>   <span class="Keyword">While</span> <span class="Operator">ValueAt</span><span class="Parenthesis">(</span>src<span class="Parenthesis">)</span> <span class="Keyword">Loop</span>
+  <span class="LineNumber">62</span>     <span class="Operator">ValueAt</span><span class="Parenthesis">(</span>dest<span class="Parenthesis">)</span> <span class="Operator">:</span><span class="Operator">=</span> <span class="Operator">ValueAt</span><span class="Parenthesis">(</span>src<span class="Parenthesis">)</span><span class="Keyword">;</span>
+  <span class="LineNumber">63</span>     dest <span class="Operator">+</span><span class="Operator">=</span> <span class="Constant">1</span><span class="Keyword">;</span>
+  <span class="LineNumber">64</span>     src <span class="Operator">+</span><span class="Operator">=</span> <span class="Constant">1</span><span class="Keyword">;</span>
+  <span class="LineNumber">65</span>   <span class="Keyword">EndWhile</span>
+  <span class="LineNumber">66</span>   <span class="Operator">ValueAt</span><span class="Parenthesis">(</span>dest<span class="Parenthesis">)</span> <span class="Operator">:</span><span class="Operator">=</span> <span class="Constant">0</span><span class="Keyword">;</span>
+  <span class="LineNumber">67</span> <span class="Keyword">EndFunction</span>
+  <span class="LineNumber">68</span> 
+  <span class="LineNumber">69</span> <span class="Keyword">Function</span> strcat<span class="Parenthesis">(</span><span class="Type">PointerToCharacter</span> dest<span class="Operator">,</span>
+  <span class="LineNumber">70</span>                 <span class="Type">PointerToCharacter</span> src<span class="Parenthesis">)</span> <span class="Keyword">Which</span> <span class="Keyword">Returns</span> <span class="Type">Nothing</span> <span class="Keyword">Does</span>
+  <span class="LineNumber">71</span>   strcpy<span class="Parenthesis">(</span>dest <span class="Operator">+</span> strlen<span class="Parenthesis">(</span>dest<span class="Parenthesis">)</span><span class="Operator">,</span> src<span class="Parenthesis">)</span><span class="Keyword">;</span>
+  <span class="LineNumber">72</span> <span class="Keyword">EndFunction</span>
+  <span class="LineNumber">73</span> 
+  <span class="LineNumber">74</span> <span class="Type">Character</span> output<span class="Parenthesis">[</span><span class="Constant">256</span><span class="Parenthesis">]</span><span class="Keyword">;</span>
+  <span class="LineNumber">75</span> 
+  <span class="LineNumber">76</span> <span class="Keyword">Function</span> convertDecimalToBinaryAndGray<span class="Parenthesis">(</span><span class="Type">Integer32</span> number<span class="Parenthesis">)</span> <span class="Keyword">Which</span> <span class="Keyword">Returns</span>
+  <span class="LineNumber">77</span>                                                          <span class="Type">PointerToCharacter</span>
+  <span class="LineNumber">78</span>                                                          <span class="Keyword">Does</span>
+  <span class="LineNumber">79</span>   output<span class="Parenthesis">[</span><span class="Constant">0</span><span class="Parenthesis">]</span> <span class="Operator">:</span><span class="Operator">=</span> <span class="Constant">0</span><span class="Keyword">;</span>
+  <span class="LineNumber">80</span>   <span class="Type">PointerToCharacter</span> output <span class="Operator">:</span><span class="Operator">=</span> <span class="Operator">AddressOf</span><span class="Parenthesis">(</span>output<span class="Parenthesis">[</span><span class="Constant">0</span><span class="Parenthesis">]</span><span class="Parenthesis">)</span><span class="Keyword">;</span>
+  <span class="LineNumber">81</span>   convertIntegerToString<span class="Parenthesis">(</span>output<span class="Operator">,</span> number<span class="Parenthesis">)</span><span class="Keyword">;</span>
+  <span class="LineNumber">82</span>   strcat<span class="Parenthesis">(</span>output<span class="Operator">,</span> <span class="String">"_(10)="</span><span class="Parenthesis">)</span><span class="Keyword">;</span>
+  <span class="LineNumber">83</span>   appendIntegerToString<span class="Parenthesis">(</span>output<span class="Operator">,</span> number<span class="Operator">,</span> <span class="Constant">2</span><span class="Parenthesis">)</span><span class="Keyword">;</span>
+  <span class="LineNumber">84</span>   strcat<span class="Parenthesis">(</span>output<span class="Operator">,</span> <span class="String">"_(2)="</span><span class="Parenthesis">)</span><span class="Keyword">;</span>
+  <span class="LineNumber">85</span>   <span class="Type">Integer32</span> numberShiftedToRight <span class="Operator">:</span><span class="Operator">=</span> number <span class="Operator">/</span> <span class="Constant">2</span><span class="Keyword">;</span>
+  <span class="LineNumber">86</span>   <span class="Type">Integer32</span> grayCode <span class="Operator">:</span><span class="Operator">=</span> <span class="Parenthesis">(</span>number <span class="Operator">or</span> numberShiftedToRight<span class="Parenthesis">)</span> <span class="Operator">and</span>
+  <span class="LineNumber">87</span>                         <span class="Operator">invertBits</span><span class="Parenthesis">(</span>number <span class="Operator">and</span> numberShiftedToRight<span class="Parenthesis">)</span><span class="Keyword">;</span>
+  <span class="LineNumber">88</span>   appendIntegerToString<span class="Parenthesis">(</span>output<span class="Operator">,</span> grayCode<span class="Operator">,</span> <span class="Constant">2</span><span class="Parenthesis">)</span><span class="Keyword">;</span>
+  <span class="LineNumber">89</span>   strcat<span class="Parenthesis">(</span>output<span class="Operator">,</span> <span class="String">"_(Gray)"</span><span class="Parenthesis">)</span><span class="Keyword">;</span>
+  <span class="LineNumber">90</span>   <span class="Keyword">Return</span> output<span class="Keyword">;</span>
+  <span class="LineNumber">91</span> <span class="Keyword">EndFunction</span>
+  <span class="LineNumber">92</span> 
+  <span class="LineNumber">93</span> 
+</pre>
+</body>
+</html>
