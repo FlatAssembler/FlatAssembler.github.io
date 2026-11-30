@@ -55,6 +55,10 @@
         margin-top: 10px;
         margin-bottom: 10px;
       }
+      p.footnote {
+        padding-left: 2em;
+        text-indent: -2em;
+      }
     </style>
     <script>
       "use strict";
@@ -624,8 +628,9 @@
           druge jezike, jer je ovako posve moguće da se u hrvatskom jeziku
           jednostavno ovakvim mjerenjima vide ostaci Zakona otvorenih slogova
           (zbog kojega su se mnogi praskavci, s niskom sonornosti, u sredini
-          riječi i na kraju riječi obrisali, kao u riječi "san" -- pogledajte
-          njezinu etimologiju).
+          riječi i na kraju riječi obrisali, kao u riječi "san" -- riječ "san"
+          dijeli isti korijen kao latinski "somnium" i grčki "hypnos", ali je
+          Zakon otvorenih slogova obrisao indoeuropsko 'p' ispred 'n').
         </p>
       </section>
       <section id="div_s_kodom_o_racunanju_sonornosti">
@@ -695,17 +700,19 @@ sonornost_fonema = {
       <br />
       <div class="dugacakTekst">
         Da dodam kontekst ovoga, 2022. godine objavio sam u Valpovačkom
-        godišnjaku tekst zvan Etimologija Karašica. U njemu sam tvrdio kako iz
-        osnova teorije informacije (one metode s Paradoksom rođendana i
+        godišnjaku tekst zvan Etimologija Karašica. U tom tekstu tvrdio sam kako
+        iz osnova teorije informacije (one metode s Paradoksom rođendana i
         Kolizijskom entropijom) slijedi da je p-vrijednost tog uzorka u
         hrvatskim toponimima da imena rijeka često počinju suglasnicima 'k' i
         'r' (Krka, Korana, Krapina, Krbavica, Kravarščica, dvije rijeke po imenu
         Karašica) negdje između 1/300 i 1/17. Naime, da se jednostavnim
         mjerenjima na Aspellovoj listi riječi za hrvatski jezik i na dugačkom
         tekstu na hrvatskom jeziku može utvrditi da je kolizijska entropija
-        semantike negdje oko 5.992 bita po paru suglasnika, kolizijska entropija
-        sintakse 0.214 bita po paru suglasnika, kolizijska entropija fonologije
-        negdje između 1.623 i 3.195 bita po paru suglasnika, a kolizijska
+        semantike negdje oko 5.992 bita po paru suglasnika (mjerena na dugačkom
+        tekstu), kolizijska entropija sintakse 0.214 bita po paru suglasnika
+        (mjerena uspoređivanjem entropija dugačkog teksta i Aspellove liste
+        riječi), kolizijska entropija fonologije negdje između 1.623 (tolika je
+        entropija fonotaktike) i 3.195 bita po paru suglasnika, a kolizijska
         entropija morfologije negdje između 0 i 1.572 bita po paru suglasnika.
         Dakle, ako se u jednostavnu računalnu simulaciju uvrsti da je entropija
         fonologije 1.623, dobije se da je p-vrijednost tog k-r uzorka 1/300, a,
@@ -714,17 +721,19 @@ sonornost_fonema = {
         ilirskom jeziku morao postojati glagolski korijen *kurr sa značenjem
         "teći" i da ime rijeke "Karašica" onda vjerojatno dolazi od ilirskog
         *Kurr-urr-issia (teći - voda - sufiks), posuđeno u praslavenski izravno
-        iz ilirskog kao *Kъrъrьsьja, što je nakon Havlikovog zakona dalo
-        *Karrasja, nakon nestanka geminata i jotacije *Karaša, i da su Hrvati na
-        to ime dodali svoj sufiks -ica.<br />
-        Veoma slični argumenti koriste se u današnjoj skitologiji da se iz toga
-        što na područjima gdje su živjeli Skiti imena rijeka često počinju na
-        d-n (Dunav, Don, Dnjestar, Dnjepar...) sugerira da je *danu bila skitska
-        riječ za <i>teći</i> i da je Dnjestar (od rekonstruiranog skitskog imena
-        *Danu-nazdya) značilo "tekućica koja je blizu", a da je Dnjepar (od
-        rekonstruiranog skitskog imena *Danu-apara) značilo "tekućica koja je
-        daleko", i tako dalje.<br />
-
+        iz ilirskog kao *Kъrъrьsьja<a href="#footnote-1" id="link-to-footnote-1"
+          ><sup><small>[1]</small></sup></a
+        >, što je nakon Havlikovog zakona dalo *Karrasja, nakon nestanka
+        geminata i jotacije *Karaša<a id="link-to-footnote-2" href="#footnote-2"
+          ><sup><small>[2]</small></sup></a
+        >, i da su Hrvati na to ime dodali svoj sufiks -ica.<br />
+        Veoma slični argumenti koriste se u današnjoj skitologiji da se iz
+        činjenice što na područjima gdje su živjeli Skiti imena rijeka često
+        počinju na d-n (Dunav, Don, Dnjestar, Dnjepar...) sugerira da je *danu
+        bila skitska riječ za <i>teći</i> i da je Dnjestar (od rekonstruiranog
+        skitskog imena *Danu-nazdya) značilo "tekućica koja je blizu", a da je
+        Dnjepar (od rekonstruiranog skitskog imena *Danu-apara) značilo
+        "tekućica koja je daleko", i tako dalje.<br />
         Napravio sam video o tom svom tekstu Etimologija Karašica na latinskom
         jeziku s engleskim slideovima:<br />
         <video controls>
@@ -736,33 +745,35 @@ sonornost_fonema = {
         <br />
         Korisnica Discorda <code>rywko_5626</code>, inače stručnjak za semitsku
         povijesnu lingvistiku, tvrdi da Zakon sonornosti vjerojatno u hrvatskom
-        jeziku ima velik utjecaj na kolizijsku entropiju raznih dijelova
-        gramatike, i da su moji izračuni (a vjerojatno onda i slični izračuni
-        koji su poznati u glavnoj struji skitologije) zbog toga nevaljani.
-        Točnije, da sam trebao pretpostaviti da je kolizijska entropija
-        fonologije približno za jedan bit po paru suglasnika veća nego što
-        mjerenja koja ne kontroliraju za to pokazuju, a kolizijska entropija
-        semantike za upravo toliko manja, a da je p-vrijednost tog k-r uzorka
-        višestruko veća. Mislim da ova vizualizacija pokazuje da taj
-        protuargument na moje izračune nije točan. Da Zakon sonornosti na
-        entropije u hrvatskom jeziku ima velik utjecaj, očekivali bismo da se na
-        scatter dijagramu gore vidi jaka negativna korelacija između razlike
-        sonornosti i frekvencije para suglasnika na kraju riječi, a vidi se
-        slaba pozitivna korelacija. I očekivali bismo da kada sortiramo prve
-        suglasnike po sonornosti, a druge po obrnutoj sonornosti, vidimo
-        nakupine velikih plavih kvadrata u donjem desnom dijelu tablice, kao što
-        vidimo nakupine crvenih krugova u gornjem lijevom dijelu, a to nije
-        slučaj. Možemo nagađati zašto, najvjerojatnije je riječ o ostacima
-        Zakona otvorenih slogova, koji je do Havlikovog zakona (negdje 12. ili
-        13. stoljeće) djelovao u hrvatskom jeziku, i zbog kojega je praslavenski
-        jezik danas poznat u lingvističkoj tipologiji kao jezik nestabilan zbog
-        rastuće sonornosti. Ako isto vrijedi i za većinu neslavenskih jezika,
-        mogli bismo pretpostaviti da je to zato što Zakon sonornosti u ljudskim
-        jezicima ima istu ulogu kao preambula u računalnim, i da je on
-        izraženiji na početku riječi iz istog razloga što se preambula dodaje na
-        početak paketa u bežičnim mrežama, a ne i na kraj paketa. Razlog je
-        ovdje irelevantan, ovo je dokaz da taj protuargument sa Zakonom
-        sonornosti nije točan.<br />
+        jeziku (kao jeziku s veoma lenijentnom fonotaktikom) ima velik utjecaj
+        na kolizijsku entropiju raznih dijelova gramatike, i da su moji izračuni
+        (a vjerojatno onda i slični izračuni koji su poznati u glavnoj struji
+        skitologije<a id="link-to-footnote-3" href="#footnote-3"
+          ><sup><small>[3]</small></sup></a
+        >) zbog toga nevaljani. Točnije, da sam trebao pretpostaviti da je
+        kolizijska entropija fonologije približno za jedan bit po paru
+        suglasnika veća nego što mjerenja koja ne kontroliraju za to pokazuju, a
+        kolizijska entropija semantike za upravo toliko manja, a da je
+        p-vrijednost tog k-r uzorka višestruko veća.<br />
+        Mislim da ova vizualizacija pokazuje da taj protuargument na moje
+        izračune nije točan. Da Zakon sonornosti na entropije u hrvatskom jeziku
+        ima velik utjecaj, očekivali bismo da se na scatter dijagramu gore vidi
+        jaka negativna korelacija između razlike sonornosti i frekvencije para
+        suglasnika na kraju riječi, a vidi se slaba pozitivna korelacija. I
+        očekivali bismo da kada sortiramo prve suglasnike po sonornosti, a druge
+        po obrnutoj sonornosti, vidimo nakupine velikih plavih kvadrata u donjem
+        desnom dijelu tablice, kao što vidimo nakupine crvenih krugova u gornjem
+        lijevom dijelu, a to nije slučaj. Možemo nagađati zašto, najvjerojatnije
+        je riječ o ostatcima Zakona otvorenih slogova, koji je do Havlikovog
+        zakona (negdje 12. ili 13. stoljeće) djelovao u hrvatskom jeziku, i zbog
+        kojega je praslavenski jezik danas poznat u lingvističkoj tipologiji kao
+        jezik nestabilan zbog rastuće sonornosti. Ako isto vrijedi i za većinu
+        neslavenskih jezika, mogli bismo pretpostaviti da je to zato što Zakon
+        sonornosti u ljudskim jezicima ima istu ulogu kao preambula u
+        računalnim, i da je on izraženiji na početku riječi iz istog razloga što
+        se preambula dodaje na početak paketa u bežičnim mrežama, a ne i na kraj
+        paketa. Razlog je ovdje irelevantan, ovo je dokaz da taj protuargument
+        sa Zakonom sonornosti nije točan.<br />
         Mislim da ova rasprava pomalo podsjeća na rasprave između Friedmana i
         Samuelsona. Friedman se zalagao za korištenje pojednostavljenih
         matematičkih modela u makroekonomiji, dok se Samuelson zalagao za ad-hoc
@@ -833,6 +844,52 @@ sonornost_fonema = {
         uzorke koji nam upadaju u oko kao da su sigurno slučajnost, možda je i
         bilo najbolje što smo mogli raditi. Ali sada su se premise znatno
         promijenile.
+        <br />
+        <br />
+        <hr />
+        <p class="footnote">
+          <a id="footnote-1" href="#link-to-footnote-1">[1]</a> Na nekim
+          internetskim forumima primio sam prigovor da praslavenska fonotaktika
+          nije dopuštala takve riječi, s četiri sloga s poluglasima (jerovima i
+          jorovima) zaredom. Ne znam tvrdi li to ijedan pouzdani izvor, a
+          također ne vidim kako bismo onda objasnili fonološki razvoj imena
+          grada Cavtat, kad on dolazi od latinskog <i lang="la">civitate</i>, a
+          znamo da vulgarni latinski još od doba kad se sardinski jezik odvojio
+          od latinskog (dakle, prije 1. stoljeća prije Krista) nije razlikovao
+          kratko i dugo 'a'.
+        </p>
+        <p class="footnote">
+          <a id="footnote-2" href="#link-to-footnote-2">[2]</a> Na nekim
+          internetskim forumima primio sam prigovor da je jotacija prethodila
+          Havlikovom zakonu, i da to vidimo po tome što se na hrvatskom kaže
+          "klasje" (rijetka riječ za ljusku oko zrna pšenice), a ne *klaše.
+          Dobro, koja etimologija imena rijeke Karašica ne "pati" od tog
+          problema neočekivane jotacije? Ako pretpostavimo da je ime rijeke
+          Karašica povezano s latinskim <i>carassius</i> (latinski naziv za
+          nekoliko vrsta slatkovodnih riba), jotacija je opet neobjašnjena iz
+          točno istog razloga, zar ne? Mislim, još gore jer znamo da je onda ime
+          Karašica posuđeno u hrvatski nakon 9. stoljeća, to jest, nakon
+          prelaska praslavenskog kratkog 'a' u 'o' u hrvatskom jeziku. Ako
+          pretpostavimo da je ime rijeke Karašica povezano s turkijskim "kara
+          sub" (crna voda), jotacija je pogotovo neobjašnjena.
+        </p>
+        <p class="footnote">
+          <a id="footnote-3" href="#link-to-footnote-3">[3]</a> Na nekim
+          internetskim forumima dobio sam prigovor da je možda p-vrijednost od
+          tog d-n uzorka u nazivima rijeka gdje su živjeli Skiti manja od
+          p-vrijednosti od ovog k-r uzorka u nazivima rijeka gdje su živjeli
+          Iliri zato što su nativne slavenske riječi koje počinju na d-n veoma
+          rijetke (samo <i>dno</i> i <i>dan</i>, s tim što <i>dno</i> dolazi od
+          ranijeg *<i>dupno</i> od *<i>dubno</i>, dijeli isti korijen kao
+          <i>dubok</i> i engleski <i lang="en">deep</i>, a vjerojatno i latinski
+          <i>fundus</i>, dakle, <i>dno</i> nije originalno počinjalo sa d-n),
+          dok su nativne slavenske riječi na k-r relativno česte. Ne vidim kako
+          bi to moglo informatički funkcionirati. Za ovaj prigovor da Zakon
+          sonornosti povećava p-vrijednost tako što smanjuje kolizijsku
+          entropiju parova suglasnika na početcima i krajevima riječi barem je
+          očito kako bi mogao informatički funkcionirati, a za taj prigovor s
+          tim "rijetko u nativnim riječima" nije ni najmanje očito.
+        </p>
       </div>
     </footer>
     <script>
