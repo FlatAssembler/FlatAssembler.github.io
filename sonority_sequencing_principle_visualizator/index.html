@@ -13,6 +13,7 @@
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
+        align-items: center;
       }
       main section:first-of-type {
         max-width: wrap-content;
@@ -20,6 +21,11 @@
       }
       .dugacakTekst {
         text-align: justify;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        background-color: #ffe;
+        padding: 5px;
       }
       h1 {
         text-align: center;
@@ -28,6 +34,21 @@
       h1 + p {
         text-align: center;
         font-style: italic;
+      }
+      pre {
+        background-color: black;
+        color: #eef;
+        padding: 3px;
+      }
+      .string {
+        color: pink;
+      }
+      .comment {
+        color: lightYellow;
+        font-style: italic;
+      }
+      .number {
+        color: #afe;
       }
     </style>
     <script>
@@ -197,7 +218,7 @@
 
         const n = prviSuglasnici.length;
         const svgWidth = (n + 3) * 30 + 280;
-        const svgHeight = (n + 4) * 30 + 75;
+        const svgHeight = (n + 4) * 30;
 
         const container = d3.select("#divWithVisualization");
         container.selectAll("*").remove();
@@ -611,49 +632,49 @@
           >.
         </p>
         <pre style="overflow: scroll; width: calc(100% - 20px)">
-BEZVUCNI_PRASKAVAC = 1
-ZVUCNI_PRASKAVAC = 2
-BEZVUCNI_SLIVENIK = 3
-ZVUCNI_SLIVENIK = 4
-BEZVUCNI_TJESNJAC = 5
-ZVUCNI_TJESNJAC = 6
-NAZAL = 7
-LATERAL = 8
-ROTACIST = 9
-VISOKI_OTVORNIK = 10
-SREDNJI_OTVORNIK = 11
-NISKI_OTVORNIK = 12
+BEZVUCNI_PRASKAVAC = <span class="number">1</span>
+ZVUCNI_PRASKAVAC = <span class="number">2</span>
+BEZVUCNI_SLIVENIK = <span class="number">3</span>
+ZVUCNI_SLIVENIK = <span class="number">4</span>
+BEZVUCNI_TJESNJAC = <span class="number">5</span>
+ZVUCNI_TJESNJAC = <span class="number">6</span>
+NAZAL = <span class="number">7</span>
+LATERAL = <span class="number">8</span>
+ROTACIST = <span class="number">9</span>
+VISOKI_OTVORNIK = <span class="number">10</span>
+SREDNJI_OTVORNIK = <span class="number">11</span>
+NISKI_OTVORNIK = <span class="number">12</span>
 sonornost_fonema = {
-        'a' : NISKI_OTVORNIK,
-        'b' : ZVUCNI_PRASKAVAC,
-        'c' : BEZVUCNI_SLIVENIK,
-        'č' : BEZVUCNI_SLIVENIK,
-        'ć' : BEZVUCNI_SLIVENIK,
-        'd' : ZVUCNI_PRASKAVAC,
-        'đ' : ZVUCNI_SLIVENIK,
-        'e' : SREDNJI_OTVORNIK,
-        'f' : BEZVUCNI_TJESNJAC,
-        'g' : ZVUCNI_PRASKAVAC,
-        'h' : BEZVUCNI_TJESNJAC,
-        'i' : VISOKI_OTVORNIK,
-        'j' : VISOKI_OTVORNIK, # Znam da tehnički nije.
-        'k' : BEZVUCNI_PRASKAVAC,
-        'l' : LATERAL,
-        'm' : NAZAL,
-        'n' : NAZAL,
-        'o' : SREDNJI_OTVORNIK,
-        'p' : BEZVUCNI_PRASKAVAC,
-        'q' : BEZVUCNI_PRASKAVAC,
-        'r' : ROTACIST,
-        's' : BEZVUCNI_TJESNJAC,
-        'š' : BEZVUCNI_TJESNJAC,
-        't' : BEZVUCNI_PRASKAVAC,
-        'u' : VISOKI_OTVORNIK,
-        'v' : ZVUCNI_TJESNJAC,
-        'w' : VISOKI_OTVORNIK, # Opet, znam da tehnički nije.
-        'x' : BEZVUCNI_SLIVENIK, # Nisam siguran bi li bio.
-        'z' : ZVUCNI_TJESNJAC,
-        'ž' : ZVUCNI_TJESNJAC
+	<span class="string">'a'</span> : NISKI_OTVORNIK,
+        <span class="string">'b'</span> : ZVUCNI_PRASKAVAC,
+        <span class="string">'c'</span> : BEZVUCNI_SLIVENIK,
+        <span class="string">'č'</span> : BEZVUCNI_SLIVENIK,
+        <span class="string">'ć'</span> : BEZVUCNI_SLIVENIK,
+        <span class="string">'d'</span> : ZVUCNI_PRASKAVAC,
+        <span class="string">'đ'</span> : ZVUCNI_SLIVENIK,
+        <span class="string">'e'</span> : SREDNJI_OTVORNIK,
+        <span class="string">'f'</span> : BEZVUCNI_TJESNJAC,
+        <span class="string">'g'</span> : ZVUCNI_PRASKAVAC,
+        <span class="string">'h'</span> : BEZVUCNI_TJESNJAC,
+        <span class="string">'i'</span> : VISOKI_OTVORNIK,
+	<span class="string">'j'</span> : VISOKI_OTVORNIK, <span class="comment"># Znam da tehnički nije.</span>
+        <span class="string">'k'</span> : BEZVUCNI_PRASKAVAC,
+        <span class="string">'l'</span> : LATERAL,
+        <span class="string">'m'</span> : NAZAL,
+        <span class="string">'n'</span> : NAZAL,
+        <span class="string">'o'</span> : SREDNJI_OTVORNIK,
+        <span class="string">'p'</span> : BEZVUCNI_PRASKAVAC,
+        <span class="string">'q'</span> : BEZVUCNI_PRASKAVAC,
+        <span class="string">'r'</span> : ROTACIST,
+        <span class="string">'s'</span> : BEZVUCNI_TJESNJAC,
+        <span class="string">'š'</span> : BEZVUCNI_TJESNJAC,
+        <span class="string">'t'</span> : BEZVUCNI_PRASKAVAC,
+        <span class="string">'u'</span> : VISOKI_OTVORNIK,
+        <span class="string">'v'</span> : ZVUCNI_TJESNJAC,
+	<span class="string">'w'</span> : VISOKI_OTVORNIK, <span class="comment"># Opet, znam da tehnički nije.</span>
+	<span class="string">'x'</span> : BEZVUCNI_SLIVENIK, <span class="comment"># Nisam siguran bi li bio.</span>
+        <span class="string">'z'</span> : ZVUCNI_TJESNJAC,
+        <span class="string">'ž'</span> : ZVUCNI_TJESNJAC
         }
 </pre>
       </section>
@@ -707,7 +728,7 @@ sonornost_fonema = {
         mjerenja koja ne kontroliraju za to pokazuju, a kolizijska entropija
         semantike za upravo toliko manja, a da je p-vrijednost tog k-r uzorka
         višestruko veća. Mislim da ova vizualizacija pokazuje da taj
-        protuargument na moje izračune nije plauzibilan. Da Zakon sonornosti na
+        protuargument na moje izračune nije točan. Da Zakon sonornosti na
         entropije u hrvatskom jeziku ima velik utjecaj, očekivali bismo da se na
         scatter dijagramu gore vidi jaka negativna korelacija između razlike
         sonornosti i frekvencije para suglasnika na kraju riječi, a vidi se
