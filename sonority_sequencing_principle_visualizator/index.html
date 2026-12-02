@@ -59,6 +59,11 @@
         padding-left: 2em;
         text-indent: -2em;
       }
+      @media (max-width: 750px) {
+        #divWithVisualization {
+          margin-top: 10px;
+        }
+      }
     </style>
     <script>
       "use strict";
@@ -226,7 +231,7 @@
           drugiSuglasnici.sort((a, b) => sortBySonority(b, a));
 
         const n = prviSuglasnici.length;
-        const svgWidth = (n + 3) * 30 + 280;
+        const svgWidth = (n + 3) * 30 + 270;
         const svgHeight = (n + 4) * 30;
 
         const container = d3.select("#divWithVisualization");
@@ -234,9 +239,13 @@
 
         const svg = container
           .append("svg")
-          .attr("width", svgWidth)
-          .attr("height", svgHeight)
-          .attr("version", "1.1");
+          .attr("width", Math.min(svgWidth, window.outerWidth - 20))
+          .attr(
+            "height",
+            (svgHeight / svgWidth) * Math.min(svgWidth, window.outerWidth - 20),
+          )
+          .attr("version", "1.1")
+          .attr("viewBox", `0 0 ${svgWidth} ${svgHeight}`);
 
         // Background
         svg
@@ -326,7 +335,7 @@
             const rx = (i + 2) * 30 + 15;
             const ry = (j + 2) * 30 + 3;
             const r = proportionInBeginning * 13;
-            const halfSide = proportionAtTheEnd * 13;
+            const halfSide = (proportionAtTheEnd * 13 * Math.PI) / 4;
 
             // Circle – word-initial frequency
             svg
