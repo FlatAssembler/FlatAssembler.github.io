@@ -115,6 +115,12 @@
         ž: ZVUCNI_TJESNJAC,
         0: BEZVUCNI_PRASKAVAC,
       };
+
+      let svgWidth, svgHeight, n;
+      n = consonants.length + 1;
+      svgWidth = (n + 3) * 30 + 260;
+      svgHeight = (n + 4) * 30;
+
       let wordList;
       let mapWithWordInitialConsonantPairs;
       let mapWithWordFinalConsonantPairs;
@@ -229,10 +235,6 @@
           drugiSuglasnici.sort(sortBySonority);
         else if (sortSecond === "sonornosti-obrnuto")
           drugiSuglasnici.sort((a, b) => sortBySonority(b, a));
-
-        const n = prviSuglasnici.length;
-        const svgWidth = (n + 3) * 30 + 270;
-        const svgHeight = (n + 4) * 30;
 
         const container = d3.select("#divWithVisualization");
         container.selectAll("*").remove();
@@ -566,6 +568,15 @@
         document.getElementById(
           "div_s_kodom_o_racunanju_sonornosti",
         ).style.maxWidth = window.outerWidth - 20 + "px";
+        document
+          .querySelector("#divWithVisualization > svg")
+          .setAttribute("width", Math.min(svgWidth, window.outerWidth - 20));
+        document
+          .querySelector("#divWithVisualization > svg")
+          .setAttribute(
+            "height",
+            (svgHeight / svgWidth) * Math.min(svgWidth, window.outerWidth - 20),
+          );
       }
       window.onresize = resizingHandler;
     </script>
@@ -629,17 +640,21 @@
           suglasnika za završne parove suglasnika pozitivna? Po Zakonu
           sonornosti svakako bismo očekivali da je negativna, zar ne? Otvorio
           sam
-          <a href="https://www.forum.hr/showthread.php?t=1412125"
+          <a href="https://www.forum.hr/showthread.php?t=1412123"
             >pitanje na forumu o ideji da je to zato što Zakon sonornosti u
-            ljudskim jezicima igru približno istu ulogu kao preambula u
-            računalnim</a
+            ljudskim jezicima igra približno istu ulogu kao preambula u
+            računalnim, i da Zakon sonornosti vrijedi jače za početak riječi
+            nego za kraj riječi iz istog razloga što se preambula dodaje na
+            početak paketa u bežičnim računalnim mrežama, ali ne i na kraj
+            paketa</a
           >. Naravno, bilo bi dobro provjeriti vrijedi li otprilike isto i za
-          druge jezike, jer je ovako posve moguće da se u hrvatskom jeziku
-          jednostavno ovakvim mjerenjima vide ostaci Zakona otvorenih slogova
-          (zbog kojega su se mnogi praskavci, s niskom sonornosti, u sredini
-          riječi i na kraju riječi obrisali, kao u riječi "san" -- riječ "san"
-          dijeli isti korijen kao latinski "somnium" i grčki "hypnos", ali je
-          Zakon otvorenih slogova obrisao indoeuropsko 'p' ispred 'n').
+          druge (neslavenske, ali s lenijentnom fonotaktikom) jezike, jer je
+          ovako posve moguće da se u hrvatskom jeziku jednostavno ovakvim
+          mjerenjima vide ostaci praslavenskog Zakona otvorenih slogova (zbog
+          kojega su se mnogi praskavci, s niskom sonornosti, u sredini riječi i
+          na kraju riječi obrisali, kao u riječi "san" -- riječ "san" dijeli
+          isti korijen kao latinski "somnium" i grčki "hypnos", ali je Zakon
+          otvorenih slogova obrisao indoeuropsko 'p' ispred 'n').
         </p>
       </section>
       <section id="div_s_kodom_o_racunanju_sonornosti">
