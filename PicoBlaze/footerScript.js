@@ -5,6 +5,9 @@
 document.getElementById("assemblyCode").
        oninput=syntaxHighlighter;
 */
+if (!URL_prefix_of_the_examples)
+	document.getElementById("fetchingExamples").innerHTML =
+		"Fetching the JSON list of examples from Azure...";
 setUpLineNumbers();
 let hasTheCodeBeenModifiedSinceLastSuccessfulAssembly = false;
 let areWeCurrentlyAssembling = false;
@@ -245,8 +248,17 @@ for (let i = 0; i < 8; i++) {
   button.setAttribute("y", 25 + 30 - 15);
   button.id = "switch" + i;
   button.setAttribute("data-buttonValue", 1 << (7 - i));
-  button.onclick = onSwitchPressed;
   LEDs.appendChild(button);
+  let switchHitArea = document.createElementNS(svgNS, "rect");
+  switchHitArea.setAttribute("fill", "transparent");
+  switchHitArea.setAttribute("width", 35);
+  switchHitArea.setAttribute("height", 30);
+  switchHitArea.setAttribute("x", 8 + i * 50);
+  switchHitArea.setAttribute("y", 25);
+  switchHitArea.setAttribute("data-buttonValue", 1 << (7 - i));
+  switchHitArea.setAttribute("data-switchIndex", i);
+  switchHitArea.onclick = onSwitchPressed;
+  LEDs.appendChild(switchHitArea);
 }
 document.getElementById("graphicalResults").appendChild(LEDs);
 function onSwitchPressed(event) {
@@ -256,10 +268,12 @@ function onSwitchPressed(event) {
   // https://discord.com/channels/530598289813536771/847014270922391563/1434254492014219315
   const isValid =
       valueOfTheFirstInput & event.target.getAttribute("data-buttonValue");
+  const button = document.getElementById(
+      "switch" + event.target.getAttribute("data-switchIndex"));
   if (isValid)
-    event.target.setAttribute("y", 25);
+    button.setAttribute("y", 25);
   else
-    event.target.setAttribute("y", 25 + 30 - 15);
+    button.setAttribute("y", 25 + 30 - 15);
   document.getElementById("input_00").value =
       formatAsByte(valueOfTheFirstInput);
 }
@@ -303,7 +317,9 @@ fetch(URL_of_JSON_with_examples)
                                           ? "style=\"font-size:12px;\""
                                           : ""}>
       <img
-        src="${example.image}"
+        src="${URL_prefix_of_the_examples ? example.image : 
+	example.image.replace("flatassembler.github.io/PicoBlaze",
+			      "picoblaze-simulator-f0bjd5apf8bwcrdd.switzerlandnorth-01.azurewebsites.net")}"
         alt="${example.image_alt}"
       /><br/>${example.name}
     </button>
@@ -336,10 +352,13 @@ if (document.getElementById("save_the_program")) {
   document.getElementById("save_the_program").onclick = () => {
     const assemblyCode = document.getElementById("assemblyCode").innerText;
 
-    const formData = new FormData();
-    formData.append("code", assemblyCode);
-    fetch("saveTheProgram.php",
-          {method : "POST", body : formData, redirect : "error"})
+    const payload = { code: assemblyCode };
+    fetch("saveTheProgram.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      redirect: "error"
+    })
         .then((response) => {
           if (!response.ok) {
             throw new Error("The server responded with error: " +
