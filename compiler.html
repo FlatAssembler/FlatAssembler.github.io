@@ -436,7 +436,13 @@
         might be interested in
         <a href="https://youtu.be/hlw72oFlKZA">this YouTube video</a>. You also
         have <a href="compiler-theory-latin.mp4">an MP4 file</a>.</i
->) (<i>UPDATE on 04/10/2026: I've made <a href="https://youtu.be/qTljLOq5vcY?si=tPTIm8VXHkcqKpJ2">a YouTube video in Croatian correcting some mistakes I made in that video in Latin</a>.</i>)<br /><br />
+      >) (<i
+        >UPDATE on 04/10/2026: I've made
+        <a href="https://youtu.be/qTljLOq5vcY?si=tPTIm8VXHkcqKpJ2"
+          >a YouTube video in Croatian correcting some mistakes I made in that
+          video in Latin</a
+        >.</i
+      >)<br /><br />
       UPDATE on 18/10/2018: If you have a modern browser, you can see the
       <abbr title="Abstract Syntax Tree">AST</abbr>
       diagram (tree diagram, also known as syntax tree) by clicking
@@ -538,7 +544,13 @@ $c_compiler -o aec aec.c duktape.c -lm <span class="Comment"># The linker that c
       current time in the terminal. I think this would work on the vast majority
       of Linux machines, as well as on many non-Linux (FreeBSD, Solaris...)
       machines, and on some Windows machines with a Unix shell (such as Git
-      Bash).
+      Bash).<br /><br />
+      UPDATE on 07/12/2026: The downloading of the assembly code works once
+      again now that this program is
+      <a
+        href="https://picoblaze-simulator-f0bjd5apf8bwcrdd.switzerlandnorth-01.azurewebsites.net/aec-to-x86-compiler/compiler.html"
+        >hosted on Azure</a
+      >.
     </div>
     <div id="ikona">
       <img
@@ -2030,25 +2042,40 @@ $c_compiler -o aec aec.c duktape.c -lm <span class="Comment"># The linker that c
           )
             document
               .getElementById("diagram")
-              .childNodes[
-                i
-              ].setAttribute("x", document.getElementById("diagram").childNodes[i].getAttribute("x") * 1 - minX);
+              .childNodes[i].setAttribute(
+                "x",
+                document
+                  .getElementById("diagram")
+                  .childNodes[i].getAttribute("x") *
+                  1 -
+                  minX
+              );
           if (
             document.getElementById("diagram").childNodes[i].getAttribute("x1")
           )
             document
               .getElementById("diagram")
-              .childNodes[
-                i
-              ].setAttribute("x1", document.getElementById("diagram").childNodes[i].getAttribute("x1") * 1 - minX);
+              .childNodes[i].setAttribute(
+                "x1",
+                document
+                  .getElementById("diagram")
+                  .childNodes[i].getAttribute("x1") *
+                  1 -
+                  minX
+              );
           if (
             document.getElementById("diagram").childNodes[i].getAttribute("x2")
           )
             document
               .getElementById("diagram")
-              .childNodes[
-                i
-              ].setAttribute("x2", document.getElementById("diagram").childNodes[i].getAttribute("x2") * 1 - minX);
+              .childNodes[i].setAttribute(
+                "x2",
+                document
+                  .getElementById("diagram")
+                  .childNodes[i].getAttribute("x2") *
+                  1 -
+                  minX
+              );
         }
         document.getElementById("diagramSpan").scrollLeft =
           document.getElementById("node0").getAttribute("x") -
