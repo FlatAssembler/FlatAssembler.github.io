@@ -750,3 +750,7 @@ video {
 	margin-top: 10px;
 	margin-bottom: 10px;
 }
+
+.sevenSegmentDisplay {
+  transform: skew(-15deg, 0);
+}
