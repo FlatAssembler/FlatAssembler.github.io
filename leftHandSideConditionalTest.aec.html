@@ -67,6 +67,29 @@
   <span class="LineNumber">24</span> 	<span class="Keyword">EndWhile</span>
   <span class="LineNumber">25</span> 	<span class="Keyword">Return</span> a<span class="Keyword">;</span>
   <span class="LineNumber">26</span> <span class="Keyword">EndFunction</span>
+  <span class="LineNumber">27</span> 
+  <span class="LineNumber">28</span> <span class="Keyword">Function</span> leftHandSideConditionalTest2<span class="Parenthesis">(</span><span class="Parenthesis">)</span> <span class="Keyword">Which</span> <span class="Keyword">Returns</span> <span class="Type">Integer32</span> <span class="Keyword">Does</span>
+  <span class="LineNumber">29</span>   <span class="Comment">// Should return 10.
+  <span class="LineNumber">30</span> </span>  <span class="Type">Integer32</span> i <span class="Operator">:</span><span class="Operator">=</span> <span class="Constant">0</span><span class="Keyword">;</span>
+  <span class="LineNumber">31</span>   <span class="Type">Integer32</span> a<span class="Operator">,</span> b<span class="Operator">,</span> c<span class="Operator">,</span> d<span class="Operator">,</span> e<span class="Keyword">;</span>
+  <span class="LineNumber">32</span>   <span class="Keyword">While</span> i <span class="Operator">&lt;</span> <span class="Constant">5</span> <span class="Keyword">Loop</span>
+  <span class="LineNumber">33</span>     i <span class="Operator">=</span><span class="Operator">=</span> <span class="Constant">0</span> <span class="Operator">?</span> a <span class="Operator">:</span> i <span class="Operator">=</span><span class="Operator">=</span> <span class="Constant">1</span> <span class="Operator">?</span> b <span class="Operator">:</span> i <span class="Operator">=</span><span class="Operator">=</span> <span class="Constant">2</span> <span class="Operator">?</span> c <span class="Operator">:</span> i <span class="Operator">=</span><span class="Operator">=</span> <span class="Constant">3</span> <span class="Operator">?</span> d <span class="Operator">:</span> e <span class="Operator">:</span><span class="Operator">=</span> <span class="Constant">1</span><span class="Keyword">;</span> <span class="Comment">// 🌰 
+  <span class="LineNumber">34</span> </span>    i <span class="Operator">+</span><span class="Operator">=</span> <span class="Constant">1</span><span class="Keyword">;</span>
+  <span class="LineNumber">35</span>   <span class="Keyword">EndWhile</span>
+  <span class="LineNumber">36</span>   <span class="Keyword">Return</span> a <span class="Operator">+</span> b <span class="Operator">+</span> c <span class="Operator">+</span> d <span class="Operator">+</span> e <span class="Operator">+</span> i<span class="Keyword">;</span>
+  <span class="LineNumber">37</span> <span class="Keyword">EndFunction</span>
+  <span class="LineNumber">38</span> 
+  <span class="LineNumber">39</span> <span class="Keyword">Function</span> leftHandSideAdditionAssignmentOperator<span class="Parenthesis">(</span><span class="Parenthesis">)</span> <span class="Keyword">Which</span> <span class="Keyword">Returns</span> <span class="Type">Integer32</span> <span class="Keyword">Does</span>
+  <span class="LineNumber">40</span> 	<span class="Comment">// Should return 5.
+  <span class="LineNumber">41</span> </span>	<span class="Type">Integer32</span> array<span class="Parenthesis">[</span><span class="Constant">2</span><span class="Parenthesis">]</span><span class="Keyword">;</span>
+  <span class="LineNumber">42</span> 	<span class="Type">PointerToInteger32</span> pointer <span class="Operator">:</span><span class="Operator">=</span> <span class="Operator">AddressOf</span><span class="Parenthesis">(</span>array<span class="Parenthesis">[</span><span class="Constant">0</span><span class="Parenthesis">]</span><span class="Parenthesis">)</span><span class="Keyword">;</span>
+  <span class="LineNumber">43</span> 	<span class="Type">Integer32</span> i <span class="Operator">:</span><span class="Operator">=</span> <span class="Constant">0</span><span class="Keyword">;</span>
+  <span class="LineNumber">44</span> 	<span class="Keyword">While</span> i <span class="Operator">&lt;</span> <span class="Constant">2</span> <span class="Keyword">Loop</span>
+  <span class="LineNumber">45</span> 		<span class="Operator">ValueAt</span><span class="Parenthesis">(</span>pointer <span class="Operator">+</span><span class="Operator">=</span> <span class="Constant">1</span><span class="Parenthesis">)</span> <span class="Operator">:</span><span class="Operator">=</span> <span class="Constant">2</span> <span class="Operator">+</span> i<span class="Keyword">;</span>
+  <span class="LineNumber">46</span> 		i <span class="Operator">+</span><span class="Operator">=</span> <span class="Constant">1</span><span class="Keyword">;</span>
+  <span class="LineNumber">47</span> 	<span class="Keyword">EndWhile</span>
+  <span class="LineNumber">48</span> 	<span class="Keyword">Return</span> array<span class="Parenthesis">[</span><span class="Constant">0</span><span class="Parenthesis">]</span> <span class="Operator">+</span> array<span class="Parenthesis">[</span><span class="Constant">1</span><span class="Parenthesis">]</span><span class="Keyword">;</span>
+  <span class="LineNumber">49</span> <span class="Keyword">EndFunction</span>
 </pre>
 </body>
 </html>
